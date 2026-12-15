@@ -32,6 +32,9 @@ export interface SiteSettings {
   youtubeUrl: string;
   instagramUrl: string;
   githubUrl: string;
+  adsEnabled: boolean;
+  adSlotPrimary: string;
+  adSlotSecondary: string;
 }
 
 export interface CourseItem {

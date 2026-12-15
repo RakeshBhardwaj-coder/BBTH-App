@@ -25,6 +25,7 @@ import type {
   ProjectItem,
   SiteSettings,
 } from '../types/site';
+import { AdSlot } from './AdSlot';
 import { ResilientImage } from './ResilientImage';
 
 const TechHub3DViewport = lazy(() =>
@@ -421,6 +422,17 @@ export function PublicWebsite({
         )}
       </section>
 
+      {settings.adsEnabled && (
+        <div className="bg-slate-50 border-t border-slate-200">
+          <AdSlot
+            slotId={settings.adSlotPrimary}
+            positionLabel="Courses → Projects"
+            enabled={settings.adsEnabled}
+            tone="light"
+          />
+        </div>
+      )}
+
       {/* FEATURED PROJECTS & GAMEZONE SHOWCASE */}
       <section id="projects" className="bg-slate-950 text-slate-100 py-16 lg:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -708,6 +720,17 @@ export function PublicWebsite({
           </div>
         </div>
       </section>
+
+      {settings.adsEnabled && (
+        <div className="bg-slate-50 border-b border-slate-200">
+          <AdSlot
+            slotId={settings.adSlotSecondary}
+            positionLabel="PC Lab → About"
+            enabled={settings.adsEnabled}
+            tone="light"
+          />
+        </div>
+      )}
 
       {/* ABOUT DABHRA TECH HUB & CREATOR PROFILES */}
       <section id="about" className="py-16 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

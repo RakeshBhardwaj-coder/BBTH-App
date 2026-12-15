@@ -53,6 +53,9 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   youtubeUrl: 'https://youtube.com',
   instagramUrl: 'https://instagram.com',
   githubUrl: 'https://github.com',
+  adsEnabled: true,
+  adSlotPrimary: '',
+  adSlotSecondary: '',
 };
 
 export const DEFAULT_COURSES: CourseItem[] = [

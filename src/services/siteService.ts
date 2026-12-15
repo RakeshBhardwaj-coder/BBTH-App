@@ -104,6 +104,14 @@ export async function fetchPublicSiteData(): Promise<PublicSiteBundle> {
         youtubeUrl: String(data.youtubeUrl ?? DEFAULT_SITE_SETTINGS.youtubeUrl),
         instagramUrl: String(data.instagramUrl ?? DEFAULT_SITE_SETTINGS.instagramUrl),
         githubUrl: String(data.githubUrl ?? DEFAULT_SITE_SETTINGS.githubUrl),
+        adsEnabled:
+          typeof data.adsEnabled === 'boolean'
+            ? data.adsEnabled
+            : DEFAULT_SITE_SETTINGS.adsEnabled,
+        adSlotPrimary: String(data.adSlotPrimary ?? DEFAULT_SITE_SETTINGS.adSlotPrimary),
+        adSlotSecondary: String(
+          data.adSlotSecondary ?? DEFAULT_SITE_SETTINGS.adSlotSecondary
+        ),
       };
       loadedFromFirestore = true;
     }
@@ -208,6 +216,9 @@ export async function saveSiteSettings(settings: SiteSettings): Promise<void> {
       youtubeUrl: clampText(settings.youtubeUrl, FIELD_LIMITS.url),
       instagramUrl: clampText(settings.instagramUrl, FIELD_LIMITS.url),
       githubUrl: clampText(settings.githubUrl, FIELD_LIMITS.url),
+      adsEnabled: Boolean(settings.adsEnabled),
+      adSlotPrimary: clampText(settings.adSlotPrimary, 40),
+      adSlotSecondary: clampText(settings.adSlotSecondary, 40),
       updatedAt: serverTimestamp(),
     };
     await setDoc(doc(db, 'siteSettings', 'main'), payload);

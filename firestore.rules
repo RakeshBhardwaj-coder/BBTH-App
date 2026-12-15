@@ -44,12 +44,14 @@ service cloud.firestore {
         'brandName', 'domain', 'locationName', 'heroEyebrow', 'heroHeadline',
         'heroSubheadline', 'heroCtaLabel', 'aboutTitle', 'aboutDescription',
         'phone', 'whatsapp', 'email', 'address', 'hours', 'mapQuery', 'mapLink',
-        'gamezoneUrl', 'itchIoUrl', 'youtubeUrl', 'instagramUrl', 'githubUrl', 'updatedAt'
+        'gamezoneUrl', 'itchIoUrl', 'youtubeUrl', 'instagramUrl', 'githubUrl',
+        'adsEnabled', 'adSlotPrimary', 'adSlotSecondary', 'updatedAt'
       ]) && data.keys().hasOnly([
         'brandName', 'domain', 'locationName', 'heroEyebrow', 'heroHeadline',
         'heroSubheadline', 'heroCtaLabel', 'aboutTitle', 'aboutDescription',
         'phone', 'whatsapp', 'email', 'address', 'hours', 'mapQuery', 'mapLink',
-        'gamezoneUrl', 'itchIoUrl', 'youtubeUrl', 'instagramUrl', 'githubUrl', 'updatedAt'
+        'gamezoneUrl', 'itchIoUrl', 'youtubeUrl', 'instagramUrl', 'githubUrl',
+        'adsEnabled', 'adSlotPrimary', 'adSlotSecondary', 'updatedAt'
       ])
       && isNonEmptyString(data.brandName, 80)
       && isNonEmptyString(data.domain, 80)
@@ -72,6 +74,9 @@ service cloud.firestore {
       && isBoundedString(data.youtubeUrl, 200)
       && isBoundedString(data.instagramUrl, 200)
       && isBoundedString(data.githubUrl, 200)
+      && data.adsEnabled is bool
+      && isBoundedString(data.adSlotPrimary, 40)
+      && isBoundedString(data.adSlotSecondary, 40)
       && data.updatedAt == request.time;
     }
 

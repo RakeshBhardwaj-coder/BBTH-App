@@ -943,6 +943,63 @@ export function OwnerDashboard({
                 </div>
               </div>
 
+              <div className="pt-3 border-t border-slate-200 space-y-4">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div>
+                    <p className="text-xs font-semibold text-slate-900">
+                      Google AdSense Placements (ca-pub-4868529078599636)
+                    </p>
+                    <p className="text-xs text-slate-500">
+                      Toggle responsive ad units and paste your AdSense unit slot IDs for each position.
+                    </p>
+                  </div>
+                  <label className="inline-flex items-center gap-2 text-xs font-semibold text-slate-800 cursor-pointer select-none">
+                    <input
+                      type="checkbox"
+                      checked={draftSettings.adsEnabled}
+                      onChange={(e) =>
+                        setDraftSettings({ ...draftSettings, adsEnabled: e.target.checked })
+                      }
+                      className="w-4 h-4 rounded border-slate-300 text-blue-700 focus:ring-blue-700"
+                    />
+                    <span>Show AdSense slots on public site</span>
+                  </label>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                      Ad Slot 1 ID (Courses → Projects)
+                    </label>
+                    <input
+                      type="text"
+                      maxLength={40}
+                      value={draftSettings.adSlotPrimary}
+                      onChange={(e) =>
+                        setDraftSettings({ ...draftSettings, adSlotPrimary: e.target.value })
+                      }
+                      placeholder="e.g. 1234567890"
+                      className="w-full px-3.5 py-2 text-sm font-mono border border-slate-300 rounded-lg"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                      Ad Slot 2 ID (PC Lab → About)
+                    </label>
+                    <input
+                      type="text"
+                      maxLength={40}
+                      value={draftSettings.adSlotSecondary}
+                      onChange={(e) =>
+                        setDraftSettings({ ...draftSettings, adSlotSecondary: e.target.value })
+                      }
+                      placeholder="e.g. 0987654321"
+                      className="w-full px-3.5 py-2 text-sm font-mono border border-slate-300 rounded-lg"
+                    />
+                  </div>
+                </div>
+              </div>
+
               <div className="pt-2 flex justify-end">
                 <button
                   type="submit"

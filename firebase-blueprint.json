@@ -26,6 +26,9 @@
         "youtubeUrl": { "type": "string", "maxLength": 200 },
         "instagramUrl": { "type": "string", "maxLength": 200 },
         "githubUrl": { "type": "string", "maxLength": 200 },
+        "adsEnabled": { "type": "boolean" },
+        "adSlotPrimary": { "type": "string", "maxLength": 40 },
+        "adSlotSecondary": { "type": "string", "maxLength": 40 },
         "updatedAt": { "type": "string", "format": "date-time" }
       },
       "required": [
@@ -50,6 +53,9 @@
         "youtubeUrl",
         "instagramUrl",
         "githubUrl",
+        "adsEnabled",
+        "adSlotPrimary",
+        "adSlotSecondary",
         "updatedAt"
       ]
     },
