@@ -1,0 +1,210 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global safety net: deny everything by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner() {
+      return isSignedIn() && (
+        (request.auth.token.email == 'fi35tgamezone@gmail.com' && request.auth.token.email_verified == true) ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isNonEmptyString(val, maxLen) {
+      return val is string && val.size() >= 1 && val.size() <= maxLen;
+    }
+
+    function isBoundedString(val, maxLen) {
+      return val is string && val.size() <= maxLen;
+    }
+
+    function isValidSiteSettings(data) {
+      return data.keys().hasAll([
+        'brandName', 'domain', 'locationName', 'heroEyebrow', 'heroHeadline',
+        'heroSubheadline', 'heroCtaLabel', 'aboutTitle', 'aboutDescription',
+        'phone', 'whatsapp', 'email', 'address', 'hours', 'mapQuery', 'mapLink',
+        'gamezoneUrl', 'itchIoUrl', 'youtubeUrl', 'instagramUrl', 'githubUrl', 'updatedAt'
+      ]) && data.keys().hasOnly([
+        'brandName', 'domain', 'locationName', 'heroEyebrow', 'heroHeadline',
+        'heroSubheadline', 'heroCtaLabel', 'aboutTitle', 'aboutDescription',
+        'phone', 'whatsapp', 'email', 'address', 'hours', 'mapQuery', 'mapLink',
+        'gamezoneUrl', 'itchIoUrl', 'youtubeUrl', 'instagramUrl', 'githubUrl', 'updatedAt'
+      ])
+      && isNonEmptyString(data.brandName, 80)
+      && isNonEmptyString(data.domain, 80)
+      && isNonEmptyString(data.locationName, 100)
+      && isNonEmptyString(data.heroEyebrow, 100)
+      && isNonEmptyString(data.heroHeadline, 160)
+      && isNonEmptyString(data.heroSubheadline, 400)
+      && isNonEmptyString(data.heroCtaLabel, 60)
+      && isNonEmptyString(data.aboutTitle, 120)
+      && isNonEmptyString(data.aboutDescription, 1200)
+      && isNonEmptyString(data.phone, 40)
+      && isBoundedString(data.whatsapp, 40)
+      && isBoundedString(data.email, 120)
+      && isNonEmptyString(data.address, 240)
+      && isNonEmptyString(data.hours, 120)
+      && isNonEmptyString(data.mapQuery, 200)
+      && isBoundedString(data.mapLink, 300)
+      && isBoundedString(data.gamezoneUrl, 200)
+      && isBoundedString(data.itchIoUrl, 200)
+      && isBoundedString(data.youtubeUrl, 200)
+      && isBoundedString(data.instagramUrl, 200)
+      && isBoundedString(data.githubUrl, 200)
+      && data.updatedAt == request.time;
+    }
+
+    function isValidCourse(data) {
+      return data.keys().hasAll([
+        'title', 'category', 'duration', 'level', 'mode', 'summary',
+        'tools', 'syllabus', 'featured', 'sortOrder', 'updatedAt'
+      ]) && data.keys().hasOnly([
+        'title', 'category', 'duration', 'level', 'mode', 'summary',
+        'tools', 'syllabus', 'featured', 'sortOrder', 'updatedAt'
+      ])
+      && isNonEmptyString(data.title, 100)
+      && data.category in ['App Dev', 'Game Dev', 'Web Dev', 'Cybersecurity', 'PC Hardware']
+      && isNonEmptyString(data.duration, 40)
+      && isNonEmptyString(data.level, 40)
+      && isNonEmptyString(data.mode, 60)
+      && isNonEmptyString(data.summary, 400)
+      && isNonEmptyString(data.tools, 120)
+      && data.syllabus is list && data.syllabus.size() <= 8
+      && (data.syllabus.size() == 0 || (data.syllabus[0] is string && data.syllabus[0].size() <= 100))
+      && data.featured is bool
+      && data.sortOrder is number && data.sortOrder >= 0 && data.sortOrder <= 1000
+      && data.updatedAt == request.time;
+    }
+
+    function isValidProject(data) {
+      return data.keys().hasAll([
+        'title', 'category', 'summary', 'outcomeMetric', 'techStack',
+        'liveUrl', 'sourceUrl', 'imageKey', 'featured', 'sortOrder', 'updatedAt'
+      ]) && data.keys().hasOnly([
+        'title', 'category', 'summary', 'outcomeMetric', 'techStack',
+        'liveUrl', 'sourceUrl', 'imageKey', 'featured', 'sortOrder', 'updatedAt'
+      ])
+      && isNonEmptyString(data.title, 100)
+      && data.category in ['Game', 'Web', 'App', 'Security', 'Hardware']
+      && isNonEmptyString(data.summary, 450)
+      && isBoundedString(data.outcomeMetric, 80)
+      && isNonEmptyString(data.techStack, 120)
+      && isBoundedString(data.liveUrl, 240)
+      && isBoundedString(data.sourceUrl, 240)
+      && isNonEmptyString(data.imageKey, 60)
+      && data.featured is bool
+      && data.sortOrder is number && data.sortOrder >= 0 && data.sortOrder <= 1000
+      && data.updatedAt == request.time;
+    }
+
+    function isValidPcService(data) {
+      return data.keys().hasAll([
+        'title', 'category', 'priceLabel', 'summary', 'deliverables',
+        'turnaround', 'sortOrder', 'updatedAt'
+      ]) && data.keys().hasOnly([
+        'title', 'category', 'priceLabel', 'summary', 'deliverables',
+        'turnaround', 'sortOrder', 'updatedAt'
+      ])
+      && isNonEmptyString(data.title, 100)
+      && data.category in ['Custom Build', 'Upgrade', 'Diagnostics', 'Networking']
+      && isNonEmptyString(data.priceLabel, 60)
+      && isNonEmptyString(data.summary, 400)
+      && data.deliverables is list && data.deliverables.size() <= 6
+      && (data.deliverables.size() == 0 || (data.deliverables[0] is string && data.deliverables[0].size() <= 100))
+      && isNonEmptyString(data.turnaround, 60)
+      && data.sortOrder is number && data.sortOrder >= 0 && data.sortOrder <= 1000
+      && data.updatedAt == request.time;
+    }
+
+    function isValidInquiry(data) {
+      return data.keys().hasAll([
+        'name', 'phone', 'email', 'topic', 'referenceTitle', 'message', 'status', 'createdAt'
+      ]) && data.keys().hasOnly([
+        'name', 'phone', 'email', 'topic', 'referenceTitle', 'message', 'status', 'createdAt'
+      ])
+      && isNonEmptyString(data.name, 100)
+      && isNonEmptyString(data.phone, 40)
+      && isBoundedString(data.email, 120)
+      && data.topic in ['Course Training', 'Custom PC Build', 'App / Web / Game Project', 'Cybersecurity / General']
+      && isBoundedString(data.referenceTitle, 120)
+      && isNonEmptyString(data.message, 1000)
+      && data.status in ['New', 'Contacted', 'Resolved']
+      && data.createdAt == request.time;
+    }
+
+    // Public site settings (main document)
+    match /siteSettings/{settingId} {
+      allow get: if settingId == 'main';
+      allow list: if false;
+      allow create, update: if isOwner() && settingId == 'main' && isValidSiteSettings(incoming());
+      allow delete: if false;
+    }
+
+    // Public course catalog, owner editable
+    match /courses/{courseId} {
+      allow get: if isValidId(courseId);
+      allow list: if true;
+      allow create, update: if isOwner() && isValidId(courseId) && isValidCourse(incoming());
+      allow delete: if isOwner() && isValidId(courseId);
+    }
+
+    // Public project showcase, owner editable
+    match /projects/{projectId} {
+      allow get: if isValidId(projectId);
+      allow list: if true;
+      allow create, update: if isOwner() && isValidId(projectId) && isValidProject(incoming());
+      allow delete: if isOwner() && isValidId(projectId);
+    }
+
+    // Public PC services, owner editable
+    match /pcServices/{serviceId} {
+      allow get: if isValidId(serviceId);
+      allow list: if true;
+      allow create, update: if isOwner() && isValidId(serviceId) && isValidPcService(incoming());
+      allow delete: if isOwner() && isValidId(serviceId);
+    }
+
+    // Private visitor inquiries: anyone can create with strict validation; only owner can read/update/delete
+    match /inquiries/{inquiryId} {
+      allow get, list: if isOwner();
+      allow create: if isValidId(inquiryId) && isValidInquiry(incoming()) && incoming().status == 'New';
+      allow update: if isOwner() && isValidId(inquiryId)
+        && isValidInquiry(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status']);
+      allow delete: if isOwner() && isValidId(inquiryId);
+    }
+
+    // Owner lookup table
+    match /admins/{adminId} {
+      allow get: if isSignedIn() && isValidId(adminId) && request.auth.uid == adminId;
+      allow list, write: if false;
+    }
+
+    // Connection check path
+    match /test/connection {
+      allow get: if true;
+    }
+  }
+}

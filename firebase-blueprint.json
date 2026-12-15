@@ -1,0 +1,211 @@
+{
+  "entities": {
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Editable branding, hero copy, about info, Dabhra contact details, map query, and social links for Bhardwaj Brothers Tech Hub.",
+      "type": "object",
+      "properties": {
+        "brandName": { "type": "string", "maxLength": 80 },
+        "domain": { "type": "string", "maxLength": 80 },
+        "locationName": { "type": "string", "maxLength": 100 },
+        "heroEyebrow": { "type": "string", "maxLength": 100 },
+        "heroHeadline": { "type": "string", "maxLength": 160 },
+        "heroSubheadline": { "type": "string", "maxLength": 400 },
+        "heroCtaLabel": { "type": "string", "maxLength": 60 },
+        "aboutTitle": { "type": "string", "maxLength": 120 },
+        "aboutDescription": { "type": "string", "maxLength": 1200 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "whatsapp": { "type": "string", "maxLength": 40 },
+        "email": { "type": "string", "maxLength": 120 },
+        "address": { "type": "string", "maxLength": 240 },
+        "hours": { "type": "string", "maxLength": 120 },
+        "mapQuery": { "type": "string", "maxLength": 200 },
+        "mapLink": { "type": "string", "maxLength": 300 },
+        "gamezoneUrl": { "type": "string", "maxLength": 200 },
+        "itchIoUrl": { "type": "string", "maxLength": 200 },
+        "youtubeUrl": { "type": "string", "maxLength": 200 },
+        "instagramUrl": { "type": "string", "maxLength": 200 },
+        "githubUrl": { "type": "string", "maxLength": 200 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "brandName",
+        "domain",
+        "locationName",
+        "heroEyebrow",
+        "heroHeadline",
+        "heroSubheadline",
+        "heroCtaLabel",
+        "aboutTitle",
+        "aboutDescription",
+        "phone",
+        "whatsapp",
+        "email",
+        "address",
+        "hours",
+        "mapQuery",
+        "mapLink",
+        "gamezoneUrl",
+        "itchIoUrl",
+        "youtubeUrl",
+        "instagramUrl",
+        "githubUrl",
+        "updatedAt"
+      ]
+    },
+    "Course": {
+      "title": "Course",
+      "description": "Training track offered at Bhardwaj Brothers Tech Hub in Dabhra.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 100 },
+        "category": {
+          "type": "string",
+          "enum": ["App Dev", "Game Dev", "Web Dev", "Cybersecurity", "PC Hardware"]
+        },
+        "duration": { "type": "string", "maxLength": 40 },
+        "level": { "type": "string", "maxLength": 40 },
+        "mode": { "type": "string", "maxLength": 60 },
+        "summary": { "type": "string", "maxLength": 400 },
+        "tools": { "type": "string", "maxLength": 120 },
+        "syllabus": { "type": "array" },
+        "featured": { "type": "boolean" },
+        "sortOrder": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "title",
+        "category",
+        "duration",
+        "level",
+        "mode",
+        "summary",
+        "tools",
+        "syllabus",
+        "featured",
+        "sortOrder",
+        "updatedAt"
+      ]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "Studio project or linked site such as GameZone (gamezonedabhra.web.app).",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 100 },
+        "category": {
+          "type": "string",
+          "enum": ["Game", "Web", "App", "Security", "Hardware"]
+        },
+        "summary": { "type": "string", "maxLength": 450 },
+        "outcomeMetric": { "type": "string", "maxLength": 80 },
+        "techStack": { "type": "string", "maxLength": 120 },
+        "liveUrl": { "type": "string", "maxLength": 240 },
+        "sourceUrl": { "type": "string", "maxLength": 240 },
+        "imageKey": { "type": "string", "maxLength": 60 },
+        "featured": { "type": "boolean" },
+        "sortOrder": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "title",
+        "category",
+        "summary",
+        "outcomeMetric",
+        "techStack",
+        "liveUrl",
+        "sourceUrl",
+        "imageKey",
+        "featured",
+        "sortOrder",
+        "updatedAt"
+      ]
+    },
+    "PcService": {
+      "title": "PcService",
+      "description": "Custom PC building, hardware upgrade, and computer workshop service in Dabhra.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 100 },
+        "category": {
+          "type": "string",
+          "enum": ["Custom Build", "Upgrade", "Diagnostics", "Networking"]
+        },
+        "priceLabel": { "type": "string", "maxLength": 60 },
+        "summary": { "type": "string", "maxLength": 400 },
+        "deliverables": { "type": "array" },
+        "turnaround": { "type": "string", "maxLength": 60 },
+        "sortOrder": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "title",
+        "category",
+        "priceLabel",
+        "summary",
+        "deliverables",
+        "turnaround",
+        "sortOrder",
+        "updatedAt"
+      ]
+    },
+    "Inquiry": {
+      "title": "Inquiry",
+      "description": "Student enrollment, custom PC quote, or project inquiry submitted by a visitor.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 100 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "email": { "type": "string", "maxLength": 120 },
+        "topic": {
+          "type": "string",
+          "enum": ["Course Training", "Custom PC Build", "App / Web / Game Project", "Cybersecurity / General"]
+        },
+        "referenceTitle": { "type": "string", "maxLength": 120 },
+        "message": { "type": "string", "maxLength": 1000 },
+        "status": {
+          "type": "string",
+          "enum": ["New", "Contacted", "Resolved"]
+        },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "phone", "email", "topic", "referenceTitle", "message", "status", "createdAt"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Owner/admin authorization record keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 120 },
+        "role": { "type": "string", "enum": ["owner"] }
+      },
+      "required": ["email", "role"]
+    }
+  },
+  "firestore": {
+    "/siteSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/SiteSettings" },
+      "description": "Public site configuration and editable content document ('main')."
+    },
+    "/courses/{courseId}": {
+      "schema": { "$ref": "#/entities/Course" },
+      "description": "Training courses offered by Bhardwaj Brothers Tech Hub."
+    },
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/Project" },
+      "description": "Featured engineering projects including GameZone."
+    },
+    "/pcServices/{serviceId}": {
+      "schema": { "$ref": "#/entities/PcService" },
+      "description": "Custom PC building and hardware repair services."
+    },
+    "/inquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/Inquiry" },
+      "description": "Private visitor inquiries accessible only by the authenticated owner."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Authorized owner UIDs."
+    }
+  }
+}
