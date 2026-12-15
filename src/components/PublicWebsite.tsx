@@ -27,6 +27,7 @@ import type {
 } from '../types/site';
 import { AdSlot } from './AdSlot';
 import { ResilientImage } from './ResilientImage';
+import { VirtualPcBuilderStudio } from './VirtualPcBuilderStudio';
 
 const TechHub3DViewport = lazy(() =>
   import('./TechHub3DViewport').then((m) => ({ default: m.TechHub3DViewport }))
@@ -64,6 +65,7 @@ export function PublicWebsite({
   const [expandedCourseId, setExpandedCourseId] = useState<string | null>(
     courses[0]?.id ?? null
   );
+  const [builderOpen, setBuilderOpen] = useState(false);
 
   // Contact / Inquiry Form State
   const [name, setName] = useState('');
@@ -664,20 +666,21 @@ export function PublicWebsite({
               <div className="mt-6 flex flex-wrap items-center gap-4">
                 <button
                   type="button"
+                  onClick={() => setBuilderOpen(true)}
+                  className="inline-flex items-center gap-2 px-6 py-3.5 text-xs font-semibold text-white bg-blue-700 hover:bg-blue-800 rounded-xl shadow-lg shadow-blue-700/20 transition-colors min-h-[44px]"
+                >
+                  <Cpu className="w-4 h-4" aria-hidden="true" />
+                  <span>Launch Virtual PC Builder (3D Studio)</span>
+                </button>
+                <button
+                  type="button"
                   onClick={() =>
                     handleQuickInquire('Custom PC Build', 'Custom PC Build Consultation')
                   }
-                  className="inline-flex items-center gap-2 px-5 py-3 text-xs font-semibold text-white bg-blue-700 hover:bg-blue-800 rounded-lg transition-colors min-h-[44px]"
+                  className="inline-flex items-center gap-2 px-5 py-3 text-xs font-semibold text-slate-900 bg-white border border-slate-300 hover:bg-slate-100 rounded-xl transition-colors min-h-[44px]"
                 >
-                  <Cpu className="w-4 h-4" aria-hidden="true" />
-                  <span>Request Custom PC Quote</span>
+                  <span>Request Quote</span>
                 </button>
-                <a
-                  href={`tel:${settings.phone.replace(/\s+/g, '')}`}
-                  className="text-xs font-semibold text-slate-700 hover:text-slate-950 underline underline-offset-4 py-2"
-                >
-                  Call Workshop: {settings.phone}
-                </a>
               </div>
             </div>
 
@@ -1109,6 +1112,8 @@ export function PublicWebsite({
           </div>
         </div>
       </footer>
+
+      <VirtualPcBuilderStudio open={builderOpen} onClose={() => setBuilderOpen(false)} />
     </main>
   );
 }

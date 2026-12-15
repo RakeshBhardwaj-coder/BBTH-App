@@ -672,11 +672,18 @@ export function buildStudioScene(
     metalness: 0.25,
   });
   const accentBlueMat = new THREE.MeshStandardMaterial({
-    color: 0x2563eb,
-    emissive: 0x1d4ed8,
-    emissiveIntensity: 0.9,
-    roughness: 0.28,
-    metalness: 0.3,
+    color: 0x38bdf8,
+    emissive: 0x0284c7,
+    emissiveIntensity: 1.5,
+    roughness: 0.2,
+    metalness: 0.4,
+  });
+  const rgbGlowMat = new THREE.MeshStandardMaterial({
+    color: 0xa855f7,
+    emissive: 0xd946ef,
+    emissiveIntensity: 2.2,
+    roughness: 0.1,
+    metalness: 0.5,
   });
   const glassSideMat = new THREE.MeshPhysicalMaterial({
     color: 0xbfdbfe,
@@ -693,6 +700,7 @@ export function buildStudioScene(
     copperMat,
     pcbMat,
     accentBlueMat,
+    rgbGlowMat,
     glassSideMat
   );
 
@@ -831,18 +839,29 @@ export function buildStudioScene(
   geometries.push(cableGeo);
   pcRig.add(new THREE.Mesh(cableGeo, accentBlueMat));
 
-  // Front Dual 140mm Intake Fans
+  // Front Dual 140mm Intake Fans with RGB Glow
   [0.98, 1.82].forEach((fy) => {
     const { group: fFan, rotor: fRotor } = createFanAssembly(
       0.34,
       chassisMat,
-      accentBlueMat,
+      rgbGlowMat,
       geometries
     );
     fFan.position.set(0, fy, 1.12);
     pcRig.add(fFan);
     fans.push(fRotor);
   });
+
+  // Satisfying RGB Neon Lighting Strips inside Case
+  const neonStripGeo = new THREE.BoxGeometry(0.03, 2.1, 0.03);
+  geometries.push(neonStripGeo);
+  const neon1 = new THREE.Mesh(neonStripGeo, rgbGlowMat);
+  neon1.position.set(-0.55, 1.25, -1.05);
+  pcRig.add(neon1);
+
+  const neon2 = new THREE.Mesh(neonStripGeo, accentBlueMat);
+  neon2.position.set(-0.55, 1.25, 1.05);
+  pcRig.add(neon2);
 
   // Tempered Glass Side Panel
   const sideGlassGeo = new THREE.BoxGeometry(0.04, 2.28, 2.22);
