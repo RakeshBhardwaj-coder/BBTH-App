@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { lazy, Suspense, useState, type FormEvent } from 'react';
 import {
   ArrowUpRight,
   ChevronDown,
@@ -26,7 +26,10 @@ import type {
   SiteSettings,
 } from '../types/site';
 import { ResilientImage } from './ResilientImage';
-import { TechHub3DViewport } from './TechHub3DViewport';
+
+const TechHub3DViewport = lazy(() =>
+  import('./TechHub3DViewport').then((m) => ({ default: m.TechHub3DViewport }))
+);
 
 interface PublicWebsiteProps {
   settings: SiteSettings;
@@ -227,12 +230,22 @@ export function PublicWebsite({
 
             <div className="lg:col-span-6">
               <div className="h-[360px] sm:h-[420px] lg:h-full lg:min-h-[470px] rounded-xl overflow-hidden border border-slate-200 bg-slate-950">
-                <TechHub3DViewport
-                  variant="hero"
-                  fallbackSrc={IMAGE_ASSET_MAP.hero.src}
-                  fallbackAlt={IMAGE_ASSET_MAP.hero.alt}
-                  label="Dabhra Engineering Desk"
-                />
+                <Suspense
+                  fallback={
+                    <ResilientImage
+                      src={IMAGE_ASSET_MAP.hero.src}
+                      alt={IMAGE_ASSET_MAP.hero.alt}
+                      className="w-full h-full object-cover"
+                    />
+                  }
+                >
+                  <TechHub3DViewport
+                    variant="hero"
+                    fallbackSrc={IMAGE_ASSET_MAP.hero.src}
+                    fallbackAlt={IMAGE_ASSET_MAP.hero.alt}
+                    label="Dabhra Engineering Desk"
+                  />
+                </Suspense>
               </div>
             </div>
           </div>
@@ -440,12 +453,22 @@ export function PublicWebsite({
           {featuredGameZone && (
             <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch bg-slate-900 border border-slate-800 rounded-xl overflow-hidden">
               <div className="lg:col-span-7 h-[320px] sm:h-[380px] lg:h-auto lg:min-h-[410px] bg-slate-950">
-                <TechHub3DViewport
-                  variant="gamezone"
-                  fallbackSrc={IMAGE_ASSET_MAP[featuredGameZone.imageKey]?.src || IMAGE_ASSET_MAP.gamezone.src}
-                  fallbackAlt={featuredGameZone.title}
-                  label="GameZone 3D Arena"
-                />
+                <Suspense
+                  fallback={
+                    <ResilientImage
+                      src={IMAGE_ASSET_MAP[featuredGameZone.imageKey]?.src || IMAGE_ASSET_MAP.gamezone.src}
+                      alt={featuredGameZone.title}
+                      className="w-full h-full object-cover"
+                    />
+                  }
+                >
+                  <TechHub3DViewport
+                    variant="gamezone"
+                    fallbackSrc={IMAGE_ASSET_MAP[featuredGameZone.imageKey]?.src || IMAGE_ASSET_MAP.gamezone.src}
+                    fallbackAlt={featuredGameZone.title}
+                    label="GameZone 3D Arena"
+                  />
+                </Suspense>
               </div>
 
               <div className="lg:col-span-5 p-7 sm:p-9 flex flex-col justify-between">
@@ -595,12 +618,22 @@ export function PublicWebsite({
               </p>
 
               <div className="mt-6 rounded-xl overflow-hidden border border-slate-200 h-[340px] sm:h-[390px] bg-slate-950">
-                <TechHub3DViewport
-                  variant="custom_pc"
-                  fallbackSrc={IMAGE_ASSET_MAP.custom_pc.src}
-                  fallbackAlt={IMAGE_ASSET_MAP.custom_pc.alt}
-                  label="Custom Workstation PC Rig"
-                />
+                <Suspense
+                  fallback={
+                    <ResilientImage
+                      src={IMAGE_ASSET_MAP.custom_pc.src}
+                      alt={IMAGE_ASSET_MAP.custom_pc.alt}
+                      className="w-full h-full object-cover"
+                    />
+                  }
+                >
+                  <TechHub3DViewport
+                    variant="custom_pc"
+                    fallbackSrc={IMAGE_ASSET_MAP.custom_pc.src}
+                    fallbackAlt={IMAGE_ASSET_MAP.custom_pc.alt}
+                    label="Custom Workstation PC Rig"
+                  />
+                </Suspense>
               </div>
 
               <div className="mt-6 flex flex-wrap items-center gap-4">

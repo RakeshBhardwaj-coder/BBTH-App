@@ -3,13 +3,16 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { onAuthStateChanged, type User } from 'firebase/auth';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { Header } from './components/Header';
 import { OwnerAuthModal } from './components/OwnerAuthModal';
-import { OwnerDashboard } from './components/OwnerDashboard';
 import { PublicWebsite } from './components/PublicWebsite';
+
+const OwnerDashboard = lazy(() =>
+  import('./components/OwnerDashboard').then((m) => ({ default: m.OwnerDashboard }))
+);
 import {
   DEFAULT_COURSES,
   DEFAULT_PC_SERVICES,
@@ -77,20 +80,28 @@ function AppShell() {
 
   if (viewMode === 'dashboard' && currentUser && isOwner) {
     return (
-      <OwnerDashboard
-        ownerUser={currentUser}
-        settings={settings}
-        courses={courses}
-        projects={projects}
-        pcServices={pcServices}
-        loadedFromFirestore={loadedFromFirestore}
-        onUpdateSettings={setSettings}
-        onUpdateCourses={setCourses}
-        onUpdateProjects={setProjects}
-        onUpdatePcServices={setPcServices}
-        onMarkSynced={() => setLoadedFromFirestore(true)}
-        onExitDashboard={() => setViewMode('public')}
-      />
+      <Suspense
+        fallback={
+          <div className="min-h-screen bg-slate-50 flex items-center justify-center text-sm font-medium text-slate-600">
+            Loading Owner Dashboard...
+          </div>
+        }
+      >
+        <OwnerDashboard
+          ownerUser={currentUser}
+          settings={settings}
+          courses={courses}
+          projects={projects}
+          pcServices={pcServices}
+          loadedFromFirestore={loadedFromFirestore}
+          onUpdateSettings={setSettings}
+          onUpdateCourses={setCourses}
+          onUpdateProjects={setProjects}
+          onUpdatePcServices={setPcServices}
+          onMarkSynced={() => setLoadedFromFirestore(true)}
+          onExitDashboard={() => setViewMode('public')}
+        />
+      </Suspense>
     );
   }
 
