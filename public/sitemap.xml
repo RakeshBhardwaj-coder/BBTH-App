@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+>
+  <url>
+    <loc>https://bbthdabhra.web.app/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://bbthdabhra.web.app/src/assets/images/hero_tech_studio_1797334871863.jpg</image:loc>
+      <image:title>Bhardwaj Brothers Tech Hub Studio in Dabhra</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://bbthdabhra.web.app/src/assets/images/project_gamezone_1797334872817.jpg</image:loc>
+      <image:title>GameZone Dabhra Studio Showcase</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://bbthdabhra.web.app/src/assets/images/service_custom_pc_1797334873379.jpg</image:loc>
+      <image:title>Custom Workstation and Gaming PC Assembly in Dabhra</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://bbthdabhra.web.app/src/assets/images/dabhra_training_hub_1797334873700.jpg</image:loc>
+      <image:title>Bhardwaj Brothers Tech Hub Training Lab in Dabhra</image:title>
+    </image:image>
+  </url>
+</urlset>
