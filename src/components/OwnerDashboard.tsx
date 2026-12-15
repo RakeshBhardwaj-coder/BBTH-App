@@ -1242,7 +1242,7 @@ export function OwnerDashboard({
             <div className="space-y-6">
               <div className="flex items-center justify-between gap-4">
                 <p className="text-sm text-slate-600">
-                  Manage GameZone (gamezonedabhra.web.app) and studio engineering projects.
+                  Manage GameZone (gamezonedabhara.web.app) and studio engineering projects.
                 </p>
                 <button
                   type="button"

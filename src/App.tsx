@@ -109,6 +109,7 @@ function AppShell() {
     <div className="min-h-screen flex flex-col bg-slate-50">
       <Header
         brandName={settings.brandName}
+        gamezoneUrl={settings.gamezoneUrl}
         isOwnerSignedIn={Boolean(currentUser && isOwner)}
         onOpenPortal={handleOpenPortal}
       />

@@ -53,7 +53,7 @@ function createScreenCanvasTexture(maxAnisotropy: number): THREE.CanvasTexture {
       { color: '#34D399', text: 'export function buildArenaScene(seed: number) {' },
       { color: '#E2E8F0', text: '  const terrain = studio.terrainMesh(64, 64);' },
       { color: '#E2E8F0', text: '  const lighting = studio.threePointRig("cobalt");' },
-      { color: '#FBBF24', text: '  studio.bindTarget("gamezonedabhra.web.app");' },
+      { color: '#FBBF24', text: '  studio.bindTarget("gamezonedabhara.web.app");' },
       { color: '#E2E8F0', text: '  return studio.compile({ shadowMap: true });' },
       { color: '#34D399', text: '}' },
       { color: '#94A3B8', text: '' },
@@ -471,7 +471,7 @@ export function buildStudioScene(
   }
 
   if (variant === 'gamezone') {
-    // Floating Isometric Game Island Diorama for GameZone (gamezonedabhra.web.app)
+    // Floating Isometric Game Island Diorama for GameZone (gamezonedabhara.web.app)
     const obsidianMat = new THREE.MeshStandardMaterial({
       color: 0x0f172a,
       roughness: 0.45,

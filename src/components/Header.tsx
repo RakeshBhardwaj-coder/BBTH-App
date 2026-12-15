@@ -1,21 +1,29 @@
 import { useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { ArrowUpRight, Menu, X } from 'lucide-react';
 
 interface HeaderProps {
   brandName: string;
+  gamezoneUrl?: string;
   isOwnerSignedIn: boolean;
   onOpenPortal: () => void;
 }
 
-export function Header({ brandName, isOwnerSignedIn, onOpenPortal }: HeaderProps) {
+export function Header({
+  brandName,
+  gamezoneUrl,
+  isOwnerSignedIn,
+  onOpenPortal,
+}: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const resolvedGamezoneUrl = gamezoneUrl?.trim() || 'https://gamezonedabhara.web.app';
 
   const navLinks = [
-    { href: '#courses', label: 'Courses' },
-    { href: '#projects', label: 'Projects' },
-    { href: '#pc-lab', label: 'PC Lab' },
-    { href: '#about', label: 'About' },
-    { href: '#contact', label: 'Contact' },
+    { href: '#courses', label: 'Courses', external: false },
+    { href: '#projects', label: 'Projects', external: false },
+    { href: resolvedGamezoneUrl, label: 'GameZone', external: true },
+    { href: '#pc-lab', label: 'PC Lab', external: false },
+    { href: '#about', label: 'About', external: false },
+    { href: '#contact', label: 'Contact', external: false },
   ];
 
   return (
@@ -29,18 +37,21 @@ export function Header({ brandName, isOwnerSignedIn, onOpenPortal }: HeaderProps
           {brandName}
         </a>
 
-        {/* Zone 2: 5 concise single-line text nav links */}
+        {/* Zone 2: Concise single-line text nav links */}
         <nav
           aria-label="Primary navigation"
-          className="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600"
+          className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600"
         >
           {navLinks.map((link) => (
             <a
-              key={link.href}
+              key={link.label}
               href={link.href}
-              className="hover:text-slate-950 hover:underline underline-offset-4 transition-colors duration-150 whitespace-nowrap shrink-0 py-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 rounded"
+              target={link.external ? '_blank' : undefined}
+              rel={link.external ? 'noopener noreferrer' : undefined}
+              className="inline-flex items-center gap-1 hover:text-slate-950 hover:underline underline-offset-4 transition-colors duration-150 whitespace-nowrap shrink-0 py-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 rounded"
             >
-              {link.label}
+              <span>{link.label}</span>
+              {link.external && <ArrowUpRight className="w-3.5 h-3.5 text-blue-700" aria-hidden="true" />}
             </a>
           ))}
         </nav>
@@ -73,12 +84,15 @@ export function Header({ brandName, isOwnerSignedIn, onOpenPortal }: HeaderProps
           <nav aria-label="Mobile navigation" className="flex flex-col space-y-1">
             {navLinks.map((link) => (
               <a
-                key={link.href}
+                key={link.label}
                 href={link.href}
+                target={link.external ? '_blank' : undefined}
+                rel={link.external ? 'noopener noreferrer' : undefined}
                 onClick={() => setMobileMenuOpen(false)}
-                className="px-3 py-2.5 text-sm font-medium text-slate-700 hover:text-slate-950 hover:bg-slate-50 rounded-lg"
+                className="flex items-center justify-between px-3 py-2.5 text-sm font-medium text-slate-700 hover:text-slate-950 hover:bg-slate-50 rounded-lg"
               >
-                {link.label}
+                <span>{link.label}</span>
+                {link.external && <ArrowUpRight className="w-4 h-4 text-blue-700" aria-hidden="true" />}
               </a>
             ))}
           </nav>

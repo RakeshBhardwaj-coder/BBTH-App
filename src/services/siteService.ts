@@ -99,7 +99,11 @@ export async function fetchPublicSiteData(): Promise<PublicSiteBundle> {
         hours: String(data.hours ?? DEFAULT_SITE_SETTINGS.hours),
         mapQuery: String(data.mapQuery ?? DEFAULT_SITE_SETTINGS.mapQuery),
         mapLink: String(data.mapLink ?? DEFAULT_SITE_SETTINGS.mapLink),
-        gamezoneUrl: String(data.gamezoneUrl ?? DEFAULT_SITE_SETTINGS.gamezoneUrl),
+        gamezoneUrl:
+          String(data.gamezoneUrl ?? DEFAULT_SITE_SETTINGS.gamezoneUrl) ===
+          'https://gamezonedabhra.web.app'
+            ? DEFAULT_SITE_SETTINGS.gamezoneUrl
+            : String(data.gamezoneUrl ?? DEFAULT_SITE_SETTINGS.gamezoneUrl),
         itchIoUrl: String(data.itchIoUrl ?? DEFAULT_SITE_SETTINGS.itchIoUrl),
         youtubeUrl: String(data.youtubeUrl ?? DEFAULT_SITE_SETTINGS.youtubeUrl),
         instagramUrl: String(data.instagramUrl ?? DEFAULT_SITE_SETTINGS.instagramUrl),
@@ -144,15 +148,24 @@ export async function fetchPublicSiteData(): Promise<PublicSiteBundle> {
         )
           ? data.imageKey
           : 'coding') as ImageAssetKey;
+        const rawLiveUrl = String(data.liveUrl ?? '');
+        const rawSourceUrl = String(data.sourceUrl ?? '');
+        const rawOutcome = String(data.outcomeMetric ?? '');
         return {
           id: d.id,
           title: String(data.title ?? ''),
           category: data.category,
           summary: String(data.summary ?? ''),
-          outcomeMetric: String(data.outcomeMetric ?? ''),
+          outcomeMetric: rawOutcome.replace('gamezonedabhra.web.app', 'gamezonedabhara.web.app'),
           techStack: String(data.techStack ?? ''),
-          liveUrl: String(data.liveUrl ?? ''),
-          sourceUrl: String(data.sourceUrl ?? ''),
+          liveUrl:
+            rawLiveUrl === 'https://gamezonedabhra.web.app'
+              ? 'https://gamezonedabhara.web.app'
+              : rawLiveUrl,
+          sourceUrl:
+            rawSourceUrl === 'https://gamezonedabhra.web.app'
+              ? 'https://gamezonedabhara.web.app'
+              : rawSourceUrl,
           imageKey,
           featured: Boolean(data.featured),
           sortOrder: Number(data.sortOrder ?? 10),

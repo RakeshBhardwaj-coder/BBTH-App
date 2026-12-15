@@ -83,7 +83,10 @@ export function PublicWebsite({
 
   const featuredGameZone =
     projects.find(
-      (p) => p.liveUrl.toLowerCase().includes('gamezonedabhra') || p.id === 'project-gamezone'
+      (p) =>
+        p.liveUrl.toLowerCase().includes('gamezonedabhara') ||
+        p.liveUrl.toLowerCase().includes('gamezonedabhra') ||
+        p.id === 'project-gamezone'
     ) || projects[0];
 
   const otherProjects = projects.filter((p) => p.id !== featuredGameZone?.id);
@@ -141,11 +144,16 @@ export function PublicWebsite({
     settings.mapQuery || 'Dabhra, Chhattisgarh'
   )}&t=&z=14&ie=UTF8&iwloc=&output=embed`;
 
+  const resolvedGamezoneUrl = settings.gamezoneUrl?.trim() || 'https://gamezonedabhara.web.app';
+  const gamezoneHostLabel = resolvedGamezoneUrl
+    .replace(/^https?:\/\//, '')
+    .replace(/\/$/, '');
+
   const socialLinks = [
     {
       label: 'GameZone Portal',
-      handle: 'gamezonedabhra.web.app',
-      url: settings.gamezoneUrl,
+      handle: gamezoneHostLabel,
+      url: resolvedGamezoneUrl,
       icon: Gamepad2,
     },
     {
@@ -210,7 +218,7 @@ export function PublicWebsite({
                 </a>
 
                 <a
-                  href={settings.gamezoneUrl || 'https://gamezonedabhra.web.app'}
+                  href={resolvedGamezoneUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-800 hover:text-blue-700 underline underline-offset-4 transition-colors duration-150 whitespace-nowrap shrink-0 py-2"
@@ -267,9 +275,14 @@ export function PublicWebsite({
             </div>
             <div>
               <p className="text-xs font-medium text-slate-500">Gaming Division</p>
-              <p className="mt-1 font-display text-lg font-semibold text-slate-950">
-                gamezonedabhra.web.app
-              </p>
+              <a
+                href={resolvedGamezoneUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-1 inline-block font-display text-lg font-semibold text-slate-950 hover:text-blue-700 transition-colors"
+              >
+                {gamezoneHostLabel}
+              </a>
             </div>
             <div>
               <p className="text-xs font-medium text-slate-500">Hardware Bench</p>
@@ -451,12 +464,12 @@ export function PublicWebsite({
             </div>
 
             <a
-              href={settings.gamezoneUrl || 'https://gamezonedabhra.web.app'}
+              href={resolvedGamezoneUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-5 py-3 text-xs font-semibold text-white bg-blue-700 hover:bg-blue-600 rounded-lg transition-colors whitespace-nowrap shrink-0 self-start md:self-auto"
             >
-              <span>Open gamezonedabhra.web.app</span>
+              <span>Open {gamezoneHostLabel}</span>
               <ExternalLink className="w-4 h-4" aria-hidden="true" />
             </a>
           </div>
@@ -1079,7 +1092,7 @@ export function PublicWebsite({
               PC Lab
             </a>
             <a
-              href={settings.gamezoneUrl || 'https://gamezonedabhra.web.app'}
+              href={resolvedGamezoneUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-white transition-colors"
